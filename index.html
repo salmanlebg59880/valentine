@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine 💕</title>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #fff, #ffd6e8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .float-bg {
+            position: absolute;
+            animation: float 6s linear infinite;
+            opacity: 0.35;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .heart { color: hotpink; }
+        .letter { color: #ff69b4; font-weight: bold; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-10vh); }
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 2;
+            max-width: 90%;
+        }
+
+        h1 {
+            color: #ff4d88;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            position: relative;
+            height: 140px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yes {
+            background-color: #ff4d88;
+            color: white;
+        }
+
+        #no {
+            background-color: #ddd;
+            position: absolute;
+            left: 60%;
+            top: 0;
+        }
+
+        .big-yes {
+            transform: scale(1.6);
+            margin-top: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Confettis */
+        .confetti {
+            position: absolute;
+            font-size: 22px;
+            animation: explode 2s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% { transform: translate(0,0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="title">Euhhhhh tu veux être ma Valentine ??????</h1>
+
+    <div class="buttons">
+        <button id="yes">Oui 💖</button>
+        <button id="no">Non</button>
+    </div>
+</div>
+
+<!-- Son (optionnel) -->
+<audio id="loveSound">
+    <source src="https://www.soundjay.com/human/sounds/kiss-01.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const title = document.getElementById("title");
+    const sound = document.getElementById("loveSound");
+    let count = 0;
+
+    noBtn.addEventListener("mouseover", () => {
+        count++;
+
+        if (count >= 8) {
+            noBtn.classList.add("hidden");
+            yesBtn.classList.add("big-yes");
+            return;
+        }
+
+        const x = Math.random() * 250;
+        const y = Math.random() * 100;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+        title.innerHTML = "Tu croyais <br> que tu avais le choix ? ";
+        document.querySelector(".buttons").classList.add("hidden");
+        sound.play();
+        launchConfetti();
+    });
+
+    function launchConfetti() {
+        for (let i = 0; i < 40; i++) {
+            const conf = document.createElement("div");
+            conf.className = "confetti";
+            conf.textContent = Math.random() > 0.5 ? "💖" : "💕";
+            conf.style.left = "50%";
+            conf.style.top = "50%";
+            conf.style.setProperty("--x", (Math.random() * 400 - 200) + "px");
+            conf.style.setProperty("--y", (Math.random() * 300 - 200) + "px");
+            document.body.appendChild(conf);
+
+            setTimeout(() => conf.remove(), 2000);
+        }
+    }
+
+    /* Fond cœurs + R */
+    for (let i = 0; i < 30; i++) {
+        const el = document.createElement("div");
+        el.className = "float-bg " + (Math.random() > 0.5 ? "heart" : "letter");
+        el.textContent = el.classList.contains("heart") ? "💖" : "R";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (14 + Math.random() * 22) + "px";
+        el.style.animationDuration = (4 + Math.random() * 4) + "s";
+        document.body.appendChild(el);
+    }
+</script>
+
+</body>
+</html>
